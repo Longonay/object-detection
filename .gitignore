@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+deploy_model/
+*.pt
+*.onnx
+*.zip
+*.pem
+.env
