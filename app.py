@@ -4,7 +4,7 @@
 模型文件放在 deploy_model/yolov8n.onnx（由 export_onnx.py 在 Kaggle 导出）。
 """
 import base64, io, json, os
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from PIL import Image
 from src.detect import detect, draw_boxes
 
@@ -51,4 +51,4 @@ class H(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     print("已启动，端口 8001，模型:", "YOLOv8 ONNX" if _sess else "未就绪")
-    HTTPServer(("0.0.0.0", 8001), H).serve_forever()
+    ThreadingHTTPServer(("0.0.0.0", 8001), H).serve_forever()
